@@ -146,3 +146,9 @@ docker run --rm -v ./models:/app/models imdb-sentiment \
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Citation
+
+Rana, R. (2026). A Comparative Study of Classical Machine Learning Models for Sentiment Classification on the IMDb Benchmark. Zenodo. https://doi.org/10.5281/zenodo.24679719
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24679719.svg)](https://doi.org/10.5281/zenodo.24679719)
