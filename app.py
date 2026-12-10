@@ -7,7 +7,7 @@ both classes.
 The demo loads the trained pipeline from ``models/model.joblib``.
 If no trained model is present it trains one first
 (``python -m src.train``, under a minute with the dataset in
-``data/``) — the same train-if-needed behaviour as ``entrypoint.sh``.
+``data/``), the same train-if-needed behaviour as ``entrypoint.sh``.
 Without a model and without the dataset it prints clear setup
 instructions instead of crashing.
 

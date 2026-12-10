@@ -4,9 +4,9 @@ Pipeline
 --------
 1. Light text cleaning (lowercase, strip HTML line breaks, keep letters
    and digits only).
-2. ``TfidfVectorizer`` — word unigrams + bigrams, sublinear TF scaling,
+2. ``TfidfVectorizer``, word unigrams + bigrams, sublinear TF scaling,
    vocabulary capped at 20,000 features.
-3. ``LogisticRegression`` — linear classifier, well suited to sparse
+3. ``LogisticRegression``, linear classifier, well suited to sparse
    TF-IDF features and fast on CPU.
 
 The model is trained on the full 25,000-review training split, evaluated

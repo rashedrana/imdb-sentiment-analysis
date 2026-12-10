@@ -40,7 +40,7 @@ N_ERROR_EXAMPLES = 5
 
 # Small cue-word lists used only to describe *why* a review may have been
 # misclassified (mixed praise/criticism, negation, sarcasm markers).
-# These are not features — just a labelling aid for the error analysis.
+# These are not features, just a labelling aid for the error analysis.
 POSITIVE_CUES = {
     "great", "excellent", "brilliant", "fantastic", "wonderful", "amazing",
     "love", "loved", "best", "enjoyed", "superb", "outstanding", "masterpiece",
@@ -65,11 +65,11 @@ def error_note(text: str, proba_pos: float, true_label: int) -> str:
         )
     if confidence < 0.65:
         return (
-            f"Borderline call — model only {confidence:.0%} confident in "
+            f"Borderline call, model only {confidence:.0%} confident in "
             f"the wrong label; review reads near-neutral."
         )
     return (
-        f"Confident error — model was {confidence:.0%} sure of the wrong "
+        f"Confident error, model was {confidence:.0%} sure of the wrong "
         f"label; likely sarcasm, irony, or praise of one aspect "
         f"(e.g. acting) while the overall verdict is the opposite."
     )
@@ -103,12 +103,12 @@ def main() -> None:
     print(f"true negative        {tn:>6,}       {fp:>6,}")
     print(f"true positive        {fn:>6,}       {tp:>6,}")
 
-    # ---- Error analysis: first 5 misclassified reviews ------------------
+    # Error analysis: first 5 misclassified reviews
     wrong = test[y_true != y_pred].copy()
     wrong["proba_pos"] = y_proba_pos[y_true != y_pred]
     examples = wrong.head(N_ERROR_EXAMPLES)
 
-    print(f"\nError analysis — {len(wrong):,} misclassified out of "
+    print(f"\nError analysis, {len(wrong):,} misclassified out of "
           f"{len(test):,} ({len(wrong) / len(test):.1%})")
     error_lines = []
     for i, (_, row) in enumerate(examples.iterrows(), start=1):
@@ -127,8 +127,8 @@ def main() -> None:
             f"> \"{snippet}...\"\n"
         )
 
-    # ---- Write the report ----------------------------------------------
-    report_md = f"""# Evaluation — IMDb Sentiment Analysis
+    # Write the report
+    report_md = f"""# Evaluation, IMDb Sentiment Analysis
 
 Model: TF-IDF (unigrams + bigrams, 20,000 features) + LogisticRegression,
 trained on the full 25,000-review training split (Stage 2) and evaluated

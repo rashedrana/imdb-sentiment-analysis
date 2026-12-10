@@ -1,9 +1,9 @@
-# Exploratory Data Analysis — IMDb sentiment dataset
+# Exploratory Data Analysis, IMDb sentiment dataset
 
 Source: Stanford aclImdb corpus (Maas et al., 2011), obtained as Parquet
 from the Hugging Face mirror `stanfordnlp/imdb` (`plain_text` config)
 because the canonical Stanford tarball was unreachable from this machine.
-Both files are the full canonical splits — no subsetting.
+Both files are the full canonical splits, no subsetting.
 
 ## Split sizes
 
@@ -20,7 +20,7 @@ Both files are the full canonical splits — no subsetting.
 | Train | 12,500 (50.0%) | 12,500 (50.0%) |
 | Test  | 12,500 (50.0%) | 12,500 (50.0%) |
 
-The dataset is perfectly balanced — a 50% accuracy baseline is the
+The dataset is perfectly balanced, a 50% accuracy baseline is the
 chance level, and accuracy is a fair headline metric.
 
 ## Review length (words)

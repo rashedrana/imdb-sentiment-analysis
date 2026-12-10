@@ -1,5 +1,5 @@
 """Stage 2 verification: load the saved model and predict three sample
-reviews — one clearly positive, one clearly negative, one mixed."""
+reviews, one clearly positive, one clearly negative, one mixed."""
 
 import sys
 from pathlib import Path
@@ -13,7 +13,7 @@ MODEL_PATH = Path(__file__).resolve().parent / "models" / "model.joblib"
 SAMPLES = [
     (
         "positive",
-        "This movie was absolutely wonderful — brilliant acting, a gripping "
+        "This movie was absolutely wonderful, brilliant acting, a gripping "
         "story, and beautiful cinematography. I loved every minute of it and "
         "would happily watch it again.",
     ),

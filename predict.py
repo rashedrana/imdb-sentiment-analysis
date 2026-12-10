@@ -53,7 +53,7 @@ def main() -> int:
 
     if review is None or not review.strip():
         print(
-            "No review text given — please pass a review as an argument, "
+            "No review text given, please pass a review as an argument, "
             "e.g. python predict.py \"I loved this film!\""
         )
         return 0

@@ -1,4 +1,4 @@
-"""Tests for src.evaluate.error_note — the error-analysis labelling aid.
+"""Tests for src.evaluate.error_note, the error-analysis labelling aid.
 
 Only the pure function is tested here: the full evaluation (main())
 re-runs the whole 25,000-review test set and is Stage 3's job.

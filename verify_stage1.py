@@ -30,7 +30,7 @@ def main() -> None:
     neg = train[train["label"] == 0].iloc[0]["text"]
     print(neg[:600])
 
-    # ---- EDA ----
+    # EDA
     def length_stats(df):
         lengths = df["text"].str.split().str.len()
         return {
@@ -46,12 +46,12 @@ def main() -> None:
     train_bal = train["label"].value_counts(normalize=True).sort_index()
     test_bal = test["label"].value_counts(normalize=True).sort_index()
 
-    eda = f"""# Exploratory Data Analysis — IMDb sentiment dataset
+    eda = f"""# Exploratory Data Analysis, IMDb sentiment dataset
 
 Source: Stanford aclImdb corpus (Maas et al., 2011), obtained as Parquet
 from the Hugging Face mirror `stanfordnlp/imdb` (`plain_text` config)
 because the canonical Stanford tarball was unreachable from this machine.
-Both files are the full canonical splits — no subsetting.
+Both files are the full canonical splits, no subsetting.
 
 ## Split sizes
 
@@ -68,7 +68,7 @@ Both files are the full canonical splits — no subsetting.
 | Train | {int((train['label'] == 0).sum()):,} ({train_bal[0]:.1%}) | {int((train['label'] == 1).sum()):,} ({train_bal[1]:.1%}) |
 | Test  | {int((test['label'] == 0).sum()):,} ({test_bal[0]:.1%}) | {int((test['label'] == 1).sum()):,} ({test_bal[1]:.1%}) |
 
-The dataset is perfectly balanced — a 50% accuracy baseline is the
+The dataset is perfectly balanced, a 50% accuracy baseline is the
 chance level, and accuracy is a fair headline metric.
 
 ## Review length (words)

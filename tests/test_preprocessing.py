@@ -1,4 +1,4 @@
-"""Tests for src.preprocessing.clean_text — the shared text cleaner.
+"""Tests for src.preprocessing.clean_text, the shared text cleaner.
 
 This function is also the pipeline's preprocessor (pickled into the
 saved model), so a regression here would silently change predictions.

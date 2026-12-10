@@ -1,8 +1,8 @@
-"""Tests for predict.py — the prediction CLI.
+"""Tests for predict.py, the prediction CLI.
 
 predict_sentiment() is tested on the tiny fitted model. The CLI itself
 is tested end-to-end where it does not need the trained model (empty
-input), and against the real saved model only when it exists — on a
+input), and against the real saved model only when it exists, on a
 fresh checkout / in CI there is no model until `python -m src.train`
 runs, so that test skips instead of failing.
 """
@@ -59,7 +59,7 @@ def test_cli_empty_stdin_prints_hint_and_exits_zero():
 
 
 @pytest.mark.skipif(
-    not MODEL_PATH.exists(), reason="no trained model — run python -m src.train first"
+    not MODEL_PATH.exists(), reason="no trained model, run python -m src.train first"
 )
 def test_cli_positive_review_with_real_model():
     result = _run_cli("This movie was a fantastic, gripping ride from start to finish.")
@@ -69,7 +69,7 @@ def test_cli_positive_review_with_real_model():
 
 
 @pytest.mark.skipif(
-    not MODEL_PATH.exists(), reason="no trained model — run python -m src.train first"
+    not MODEL_PATH.exists(), reason="no trained model, run python -m src.train first"
 )
 def test_cli_negative_review_with_real_model():
     result = _run_cli("I hated every minute of this boring mess.")

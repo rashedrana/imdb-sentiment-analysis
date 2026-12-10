@@ -123,7 +123,7 @@ def main() -> None:
 
     results: dict = {"n_train": len(train), "n_test": len(test), "models": {}}
 
-    # ---- 1. Baseline reproduction (project pipeline, imported verbatim) --
+    # 1. Baseline reproduction (project pipeline, imported verbatim)
     print("\n== Baseline reproduction (src.train pipeline) ==", flush=True)
     baseline = build_baseline_pipeline()
     b = evaluate(baseline, X_tr, y_tr, X_te, y_te)
@@ -134,7 +134,7 @@ def main() -> None:
     print(f"baseline acc={b['accuracy']:.4f} auc={b['roc_auc']:.4f}",
           flush=True)
 
-    # ---- 2. Model comparison on identical TF-IDF config ------------------
+    # 2. Model comparison on identical TF-IDF config
     # The Logistic Regression row IS the baseline pipeline above (identical
     # configuration), so its fitted result is reused rather than refit.
     print("\n== Model comparison (baseline TF-IDF config) ==", flush=True)
@@ -164,7 +164,7 @@ def main() -> None:
     results["best_model"] = best_name
     print("Best model:", best_name)
 
-    # ---- 3. TF-IDF configuration grid (LR + Linear SVM) ------------------
+    # 3. TF-IDF configuration grid (LR + Linear SVM)
     print("\n== TF-IDF configuration grid ==")
     grid: dict[str, dict[str, dict]] = {}
     for fam_name in ("Logistic Regression", "Linear SVM"):
@@ -184,7 +184,7 @@ def main() -> None:
     results["tfidf_grid"] = grid
     save(results)
 
-    # ---- 4. 5-fold CV on the training set for the two best models --------
+    # 4. 5-fold CV on the training set for the two best models
     print("\n== 5-fold cross-validation (training set) ==")
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
     cv_results: dict[str, dict] = {}
@@ -205,7 +205,7 @@ def main() -> None:
     results["cross_validation"] = cv_results
     save(results)
 
-    # ---- 5. Error analysis for the best model ----------------------------
+    # 5. Error analysis for the best model
     print("\n== Error analysis (best model) ==")
     best_pipe = fitted[best_name]
     pred = best_pipe.predict(X_te)
@@ -240,7 +240,7 @@ def main() -> None:
     results["error_analysis"] = err
     print(json.dumps(err, indent=2), flush=True)
 
-    # ---- Save results -----------------------------------------------------
+    # Save results
     save(results)
     rows = []
     for name, r in results["models"].items():
@@ -252,7 +252,7 @@ def main() -> None:
     pd.DataFrame(rows).to_csv(PAPER_DIR / "results_table.csv", index=False)
     print("\nWrote paper/results.json and paper/results_table.csv")
 
-    # ---- Figures ----------------------------------------------------------
+    # Figures
     names = list(results["models"].keys())
     short = ["Logistic\nRegression", "Multinomial\nNB", "Complement\nNB",
              "Linear\nSVM"]
@@ -299,7 +299,7 @@ def main() -> None:
     ax.set_xticks([0, 1]); ax.set_yticks([0, 1])
     ax.set_xticklabels(["Predicted\nnegative", "Predicted\npositive"])
     ax.set_yticklabels(["True\nnegative", "True\npositive"])
-    ax.set_title(f"Confusion matrix — {best_name}")
+    ax.set_title(f"Confusion matrix, {best_name}")
     fig.tight_layout(); fig.savefig(FIG_DIR / "fig3_confusion_matrix.png", dpi=300)
     plt.close(fig)
 
@@ -317,7 +317,7 @@ def main() -> None:
     ax.set_xticks(range(4)); ax.set_xticklabels(labels)
     ax.set_ylim(min(vals) - 0.03, max(vals) + 0.012)
     ax.set_ylabel("Test accuracy")
-    ax.set_title(f"TF-IDF configuration comparison — {fam}")
+    ax.set_title(f"TF-IDF configuration comparison, {fam}")
     ax.grid(axis="y", alpha=0.3)
     for i, v in enumerate(vals):
         ax.text(i, v + 0.002, f"{v:.4f}", ha="center", fontsize=9)
@@ -333,7 +333,7 @@ def main() -> None:
     ax.set_xticklabels([f"{b}\nwords" for b in bl])
     ax.set_ylim(min(ba) - 0.04, 1.0)
     ax.set_ylabel("Accuracy")
-    ax.set_title(f"Accuracy by review length — {best_name}")
+    ax.set_title(f"Accuracy by review length, {best_name}")
     ax.grid(axis="y", alpha=0.3)
     for i, (v, r) in enumerate(zip(ba, band_rows)):
         ax.text(i, v + 0.003, f"{v:.3f}\n(n={r['n']:,})", ha="center",

@@ -1,4 +1,4 @@
-"""Tests for src.train.build_pipeline — the TF-IDF + LogisticRegression model.
+"""Tests for src.train.build_pipeline, the TF-IDF + LogisticRegression model.
 
 Trains only on the tiny synthetic fixture (8 reviews), so the suite
 stays fast; the full 25,000-review training run is Stage 2's job and
@@ -33,7 +33,7 @@ def test_pipeline_fits_and_predicts_tiny_data(tiny_data):
     preds = model.predict(texts)
     assert set(preds.tolist()) <= {0, 1}
     # Only 8 toy reviews and min_df=2 drops rare words, so perfect
-    # separation is not guaranteed — the point is the pipeline fits
+    # separation is not guaranteed, the point is the pipeline fits
     # and predicts sensibly, not that it aces 8 hand-written lines.
     assert accuracy_score(labels, preds) >= 0.75
     assert set(preds.tolist()) == {0, 1}

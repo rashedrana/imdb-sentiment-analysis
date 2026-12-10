@@ -16,7 +16,7 @@ from src.data_loading import load_data
 
 @pytest.fixture(autouse=True)
 def restore_data_dir():
-    """load_data() mutates the module-level DATA_DIR — restore it."""
+    """load_data() mutates the module-level DATA_DIR, restore it."""
     original = dl.DATA_DIR
     yield
     dl.DATA_DIR = original
